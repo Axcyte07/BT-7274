@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blackjack</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🃏%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Black<span>jack</span></h1>
+    <div class="bankroll"><span data-i18n="bankroll">Egyenleg</span><b id="bank">$50</b></div>
+    <div class="lang" role="group" aria-label="Nyelv / Language">
+      <button data-lang="hu" title="Magyar" aria-label="Magyar"><svg viewBox="0 0 6 3" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#477050" d="M0 0h6v3H0z"/><path fill="#fff" d="M0 0h6v2H0z"/><path fill="#ce2939" d="M0 0h6v1H0z"/></svg></button>
+      <button data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="ukc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukc)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+    </div>
+  </header>
+  <main class="table">
+    <div class="shoe" id="shoe"><div class="stack"></div><small id="shoeN"></small></div>
+    <section class="zone"><div class="label"><span data-i18n="dealer">Osztó</span> <em id="dTot"></em></div><div class="hand" id="dHand"></div></section>
+    <div class="banner" id="banner" role="status" aria-live="polite"></div>
+    <section class="zone" id="pZone"><div class="label"><span data-i18n="you">Te</span> <em id="pTot"></em></div><div class="hand" id="pHand"></div></section>
+    <div class="wager"><span data-i18n="wager">Tét:</span> <b id="bet">$0</b></div>
+  </main>
+  <footer>
+    <div class="panel" id="betP">
+      <button class="chip" data-v="1">$1</button><button class="chip" data-v="5">$5</button>
+      <button class="chip" data-v="10">$10</button><button class="chip" data-v="25">$25</button>
+      <button id="clear" data-i18n="clear">Törlés</button><button id="max">Max</button><button class="primary" id="deal" data-i18n="deal">Osztás</button>
+    </div>
+    <div class="panel" id="actP" hidden>
+      <button id="stand" data-i18n="stand">Megáll</button><button id="dbl" data-i18n="dbl">Duplázás</button>
+    </div>
+    <p class="keys" data-i18n="keys">Billentyűk: L – lapkérés · M – megáll · D – duplázás · Enter – osztás</p>
+  </footer>
+</div>
+<div class="over" id="over" hidden><div><h2 data-i18n="overTitle">Egyenleg: $0</h2><p data-i18n="overText">Elfogyott az egyenleged. Indulhat egy új játék $50-ról?</p><button class="primary" id="again" data-i18n="again">Újrakezdés</button></div></div>
+<script src="game.js"></script>
+</body>
+</html>
